@@ -1,0 +1,20 @@
+{
+  "name": "ChatGPT Exporter",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://chat.openai.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://chat.openai.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_title": "Export ChatGPT",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "128": "icons/export_chatgpt_icon.png"
+  }
+} 
