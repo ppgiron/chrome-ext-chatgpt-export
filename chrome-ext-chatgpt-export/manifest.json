@@ -1,17 +1,23 @@
 {
-  "name": "ChatGPT Exporter",
-  "version": "1.0",
+  "name": "ChatGPT & Claude Exporter",
+  "version": "2.0",
   "manifest_version": 3,
   "permissions": ["activeTab", "scripting"],
-  "host_permissions": ["https://chat.openai.com/*"],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://claude.ai/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://chat.openai.com/*"],
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://claude.ai/*"
+      ],
       "js": ["content.js"]
     }
   ],
   "action": {
-    "default_title": "Export ChatGPT",
+    "default_title": "Export Conversation",
     "default_popup": "popup.html"
   },
   "icons": {

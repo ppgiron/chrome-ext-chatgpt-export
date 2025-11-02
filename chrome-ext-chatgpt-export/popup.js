@@ -1,4 +1,4 @@
-// Placeholder for popup script 
+// Popup script for ChatGPT & Claude Exporter
 
 document.addEventListener('DOMContentLoaded', () => {
   const exportBtn = document.getElementById('export-btn');
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!exportBtn || !statusEl) return;
 
   exportBtn.addEventListener('click', () => {
-    statusEl.textContent = '';
+    statusEl.textContent = 'Exporting...';
     // Query for the active tab in the current window
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       if (!tabs || !tabs[0]) {
@@ -16,12 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       chrome.tabs.sendMessage(
         tabs[0].id,
-        { action: 'export_chatgpt' },
+        { action: 'export_conversation' },
         (response) => {
           if (chrome.runtime.lastError || !response) {
             statusEl.textContent = 'Export failed';
           } else {
-            statusEl.textContent = 'Export complete';
+            statusEl.textContent = 'Export started';
           }
         }
       );

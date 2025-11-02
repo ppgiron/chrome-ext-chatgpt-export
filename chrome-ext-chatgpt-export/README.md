@@ -1,13 +1,15 @@
-# ChatGPT Exporter Chrome Extension
+# ChatGPT & Claude Exporter Chrome Extension
 
-A lightweight Chrome extension that exports your ChatGPT conversations to Markdown files.
+A lightweight Chrome extension that exports your ChatGPT and Claude conversations to your clipboard.
 
 ## Features
 
-* Exports entire ChatGPT conversation to a Markdown file
+* Exports entire conversations from both ChatGPT and Claude
+* Automatic platform detection (ChatGPT or Claude)
 * Robust DOM parsing with retry logic and multiple selector fallbacks
-* Preserves Markdown syntax (code blocks, lists, inline formatting)
+* Copies conversation text to clipboard for easy pasting
 * Simple popup UI with status feedback
+* Works seamlessly on both platforms
 
 ## Installation
 
@@ -18,15 +20,22 @@ A lightweight Chrome extension that exports your ChatGPT conversations to Markdo
    ```
 2. Open Chrome and navigate to `chrome://extensions/`
 3. Enable **Developer mode** (toggle in the top-right)
-4. Click **Load unpacked** and select the project directory
-5. The **Export ChatGPT** icon should appear in your toolbar
+4. Click **Load unpacked** and select the `chrome-ext-chatgpt-export` directory
+5. The **Export Conversation** icon should appear in your toolbar
 
 ## Usage
 
+### For ChatGPT:
 1. Go to [https://chat.openai.com](https://chat.openai.com) and open your conversation
-2. Click the **Export ChatGPT** extension icon
-3. A Markdown file named `chatgpt-export-YYYY-MM-DD.md` will download
-4. Check the popup status for success or error messages
+2. Click the **Export Conversation** extension icon
+3. The conversation will be copied to your clipboard
+4. Paste it anywhere you need (text editor, document, etc.)
+
+### For Claude:
+1. Go to [https://claude.ai](https://claude.ai) and open your conversation
+2. Click the **Export Conversation** extension icon
+3. The conversation will be copied to your clipboard
+4. Paste it anywhere you need (text editor, document, etc.)
 
 ## Project Structure
 
@@ -43,16 +52,26 @@ chrome-ext-chatgpt-export/
 
 ## Development
 
-* **Editing Code**: Use Cursor AI in your IDE to regenerate or refine code prompts
-* **Testing**: Reload the extension on `chrome://extensions/` after changes and test on ChatGPT
+* **Editing Code**: Use your preferred IDE to modify the extension
+* **Testing**: Reload the extension on `chrome://extensions/` after changes and test on both ChatGPT and Claude
 * **Linting**: Optionally integrate ESLint or other JS linters for code quality
+
+## How It Works
+
+The extension uses platform detection to determine whether you're on ChatGPT or Claude, then uses platform-specific DOM selectors to extract conversation content:
+
+- **ChatGPT**: Uses `[data-testid="conversation-turn"]` selector
+- **Claude**: Uses multiple fallback selectors to capture message content
+
+The extracted conversation is copied to your clipboard for easy pasting wherever you need it.
 
 ## Future Improvements
 
-* Export JSON format alongside Markdown
+* Download as Markdown or JSON file option
 * Keyboard shortcut (e.g., Ctrl+Shift+E)
 * Selective export via message checkboxes
-* Auto-upload exports to Claude via its API
+* Better formatting preservation for code blocks and special formatting
+* Support for other AI chat platforms
 
 ## Contributing
 
